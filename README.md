@@ -1,69 +1,57 @@
-# React + TypeScript + Vite
+# TaskBoard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+#### A simple, modern, responsive task management board , it supports full CRUD, search, filter, dark mode, and local persistence. Built with React js, TS, Tailwind and dnd. 
+---
+### ✨ Features
+- Four columns: Backlog, To Do, In Progress, Need Review
+- CRUD: create, edit, delete tasks (title, description, priority, assignee, tags)
+- Drag & Drop: move between columns
+- Search: by title or tag
+- Filters: by priority and assignee (assignee list auto-updates)
+- Dark Mode: manual toggle (persists via localStorage)
+- Responsive: desktop / tablet / mobile with Tailwind
+- Local persistence: tasks & counters saved to localStorage
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🧰 Tech Stack
+ - React 18 + 
+ - TypeScript 
+ - Vite (dev/build) 
+ - Tailwind CSS
+   Formik + Yup (form + validation) 
+   hello-pangea/dnd (drag &   
+   drop) 
+   lucide-react (icons) 
+   material-tailwind (DD menu)
 
-## Expanding the ESLint configuration
+---
+### 🚀 Quick Start
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+    # 1) Install deps
+    npm install
+    
+    # 2) Start dev server
+    npm run dev
+    # -> http://localhost:5173
+    
+    # 3) Production build
+    npm run build
+    
+    # 4) Preview the build locally
+    npm run preview
+    # -> http://localhost:4173
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 📝 Notes & Assumptions
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+-   No backend: this is **frontend-only**; data persists in **`localStorage`**.
+    
+-   Single-user scope: no auth, no multi-user syncing/conflicts.
+    
+-   **IDs** are numeric and increment from a counter persisted in `localStorage`.
+    
+-   **Assignee** is normalized: `.trim().toLowerCase()`, empty → `"unassigned"`.
+    
+-   **Tags** are comma-separated input, normalized to lowercase array.
+    
+-   Dragging across columns changes `status` only; order within a column is not persisted across reloads (can be added).
