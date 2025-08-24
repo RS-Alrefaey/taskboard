@@ -1,8 +1,10 @@
+
 # TaskBoard
 
 #### A simple, modern, responsive task management board , it supports full CRUD, search, filter, dark mode, and local persistence. Built with React js, TS, Tailwind and dnd. 
 <br>
-#### [Live demo on Vercel](https://taskboard-lemon-delta.vercel.app/)
+ Live demo on Vercel: https://taskboard-lemon-delta.vercel.app/
+
 ---
 ### ✨ Features
 - Four columns: Backlog, To Do, In Progress, Need Review
