@@ -117,8 +117,7 @@ export default function TaskForm() {
                       {currentTask ? "Save" : "Add"}
                     </Menu.Item>
 
-                    {dirty ||
-                      (currentTask && (
+                    { ( (dirty || !!currentTask) && (
                         <Menu.Item
                           className="w-full text-left dark:text-gray-200 px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-700"
                           onClick={() => {
@@ -288,7 +287,7 @@ export default function TaskForm() {
               )}
 
               {
-                (currentTask && (
+                ((dirty || !!currentTask) && (
                   <button
                     type="button"
                     onClick={() => {
